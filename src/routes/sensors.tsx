@@ -39,8 +39,8 @@ const selectClass =
 
 const emptyForm: Sensor = {
   sensorId: "",
-  roadName: ROADS[0].roadName,
-  junction: JUNCTIONS[0],
+  roadName: ROADS[0]!.roadName,
+  junction: JUNCTIONS[0]!,
   status: "ONLINE",
 };
 

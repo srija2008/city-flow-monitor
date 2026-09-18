@@ -156,7 +156,7 @@ export function hourFactor(hour: number): number {
     0.16, 0.1, 0.08, 0.09, 0.15, 0.3, 0.52, 0.78, 1.0, 0.96, 0.8, 0.7, 0.68, 0.66, 0.64, 0.7, 0.85,
     0.98, 1.0, 0.94, 0.72, 0.5, 0.34, 0.22,
   ];
-  return table[((hour % 24) + 24) % 24];
+  return table[((hour % 24) + 24) % 24]!;
 }
 
 /* ------------------------------------------------------------------ *
@@ -316,8 +316,8 @@ export function binarySearchSensor(sortedSensors: Sensor[], sensorId: string): S
   let hi = sortedSensors.length - 1;
   while (lo <= hi) {
     const mid = (lo + hi) >> 1;
-    const cmp = sortedSensors[mid].sensorId.localeCompare(sensorId);
-    if (cmp === 0) return sortedSensors[mid];
+    const cmp = sortedSensors[mid]!.sensorId.localeCompare(sensorId);
+    if (cmp === 0) return sortedSensors[mid]!;
     if (cmp < 0) lo = mid + 1;
     else hi = mid - 1;
   }
@@ -448,37 +448,37 @@ export const JUNCTION_POSITIONS: Record<string, { x: number; y: number }> = {
 
 /** Solve (XᵀX + λI)w = Xᵀy with Gaussian elimination. */
 function solveRidge(X: number[][], y: number[], lambda = 1e-3): number[] {
-  const n = X[0].length;
+  const n = X[0]!.length;
   const A: number[][] = Array.from({ length: n }, () => new Array(n).fill(0));
   const b = new Array(n).fill(0);
 
   for (let r = 0; r < X.length; r++) {
     for (let i = 0; i < n; i++) {
-      b[i] += X[r][i] * y[r];
-      for (let j = 0; j < n; j++) A[i][j] += X[r][i] * X[r][j];
+      b[i] += X[r]![i]! * y[r]!;
+      for (let j = 0; j < n; j++) A[i]![j] += X[r]![i]! * X[r]![j]!;
     }
   }
-  for (let i = 0; i < n; i++) A[i][i] += lambda;
+  for (let i = 0; i < n; i++) A[i]![i] += lambda;
 
   // Gaussian elimination with partial pivoting
   for (let col = 0; col < n; col++) {
     let pivot = col;
-    for (let r = col + 1; r < n; r++) if (Math.abs(A[r][col]) > Math.abs(A[pivot][col])) pivot = r;
-    [A[col], A[pivot]] = [A[pivot], A[col]];
+    for (let r = col + 1; r < n; r++) if (Math.abs(A[r]![col]!) > Math.abs(A[pivot]![col]!)) pivot = r;
+    [A[col], A[pivot]] = [A[pivot]!, A[col]!];
     [b[col], b[pivot]] = [b[pivot], b[col]];
-    const p = A[col][col] || 1e-9;
+    const p = A[col]![col]! || 1e-9;
     for (let r = col + 1; r < n; r++) {
-      const f = A[r][col] / p;
+      const f = A[r]![col]! / p;
       if (!f) continue;
-      for (let c = col; c < n; c++) A[r][c] -= f * A[col][c];
+      for (let c = col; c < n; c++) A[r]![c] -= f * A[col]![c]!;
       b[r] -= f * b[col];
     }
   }
   const w = new Array(n).fill(0);
   for (let i = n - 1; i >= 0; i--) {
     let s = b[i];
-    for (let j = i + 1; j < n; j++) s -= A[i][j] * w[j];
-    w[i] = s / (A[i][i] || 1e-9);
+    for (let j = i + 1; j < n; j++) s -= A[i]![j]! * w[j];
+    w[i] = s / (A[i]![i]! || 1e-9);
   }
   return w;
 }
@@ -520,10 +520,10 @@ export function trainModels(readings: TrafficReading[]): Map<string, TrainedMode
     const yVol: number[] = [];
     const ySpeed: number[] = [];
     for (let i = 1; i < rows.length; i++) {
-      const d = new Date(rows[i].readingTime);
-      X.push(featureRow(d.getHours(), rows[i - 1].vehicleCount, d.getDay() === 0 || d.getDay() === 6));
-      yVol.push(rows[i].vehicleCount);
-      ySpeed.push(rows[i].averageSpeed);
+      const d = new Date(rows[i]!.readingTime);
+      X.push(featureRow(d.getHours(), rows[i - 1]!.vehicleCount, d.getDay() === 0 || d.getDay() === 6));
+      yVol.push(rows[i]!.vehicleCount);
+      ySpeed.push(rows[i]!.averageSpeed);
     }
 
     const volumeWeights = solveRidge(X, yVol);
@@ -533,9 +533,9 @@ export function trainModels(readings: TrafficReading[]): Map<string, TrainedMode
     let ssRes = 0;
     let ssTot = 0;
     for (let i = 0; i < X.length; i++) {
-      const pred = X[i].reduce((s, x, j) => s + x * volumeWeights[j], 0);
-      ssRes += (yVol[i] - pred) ** 2;
-      ssTot += (yVol[i] - mean) ** 2;
+      const pred = X[i]!.reduce((s, x, j) => s + x * volumeWeights[j]!, 0);
+      ssRes += (yVol[i]! - pred) ** 2;
+      ssTot += (yVol[i]! - mean) ** 2;
     }
     const r2 = ssTot > 0 ? Math.max(0, 1 - ssRes / ssTot) : 0;
 
@@ -557,8 +557,8 @@ export function predictForRoad(
   const weekend = targetTime.getDay() === 0 || targetTime.getDay() === 6;
   const x = featureRow(targetTime.getHours(), prev?.vehicleCount ?? 200, weekend);
 
-  const vehicles = Math.max(10, Math.round(x.reduce((s, v, j) => s + v * model.volumeWeights[j], 0)));
-  const speed = Math.max(6, Math.round(x.reduce((s, v, j) => s + v * model.speedWeights[j], 0)));
+  const vehicles = Math.max(10, Math.round(x.reduce((s, v, j) => s + v * model.volumeWeights[j]!, 0)));
+  const speed = Math.max(6, Math.round(x.reduce((s, v, j) => s + v * model.speedWeights[j]!, 0)));
   const level = classifyCongestion(vehicles, speed);
 
   const factors: string[] = [];

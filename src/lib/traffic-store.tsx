@@ -169,7 +169,7 @@ export function TrafficProvider({ children }: { children: ReactNode }) {
     const baseId = state.readings.reduce((m, r) => Math.max(m, r.readingId), 0);
     const fresh: TrafficReading[] = [];
     for (let i = 0; i < active.length; i++) {
-      fresh.push(simulateReading(active[i], now, rng, baseId + i + 1));
+      fresh.push(simulateReading(active[i]!, now, rng, baseId + i + 1));
       setQueueSize(active.length - i - 1);
       await new Promise((r) => setTimeout(r, 40));
     }
@@ -182,7 +182,7 @@ export function TrafficProvider({ children }: { children: ReactNode }) {
         {
           id: ++activityId.current,
           at: now.toISOString(),
-          kind: "PROCESS",
+          kind: "PROCESS" as const,
           message: `Queue drained → ${fresh.length} readings processed & stored`,
         },
         ...s.activity,
@@ -205,7 +205,7 @@ export function TrafficProvider({ children }: { children: ReactNode }) {
           {
             id: ++activityId.current,
             at: new Date().toISOString(),
-            kind: "PREDICT",
+            kind: "PREDICT" as const,
             message: `Model retrained · forecast for ${target.getHours()}:00 (+${hoursAhead}h)`,
           },
           ...s.activity,
