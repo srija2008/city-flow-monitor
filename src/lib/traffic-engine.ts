@@ -455,10 +455,10 @@ function solveRidge(X: number[][], y: number[], lambda = 1e-3): number[] {
   for (let r = 0; r < X.length; r++) {
     for (let i = 0; i < n; i++) {
       b[i] += X[r]![i]! * y[r]!;
-      for (let j = 0; j < n; j++) A[i]![j] += X[r]![i]! * X[r]![j]!;
+      for (let j = 0; j < n; j++) A[i]![j] = A[i]![j]! + X[r]![i]! * X[r]![j]!;
     }
   }
-  for (let i = 0; i < n; i++) A[i]![i] += lambda;
+  for (let i = 0; i < n; i++) A[i]![i] = A[i]![i]! + lambda;
 
   // Gaussian elimination with partial pivoting
   for (let col = 0; col < n; col++) {
@@ -470,7 +470,7 @@ function solveRidge(X: number[][], y: number[], lambda = 1e-3): number[] {
     for (let r = col + 1; r < n; r++) {
       const f = A[r]![col]! / p;
       if (!f) continue;
-      for (let c = col; c < n; c++) A[r]![c] -= f * A[col]![c]!;
+      for (let c = col; c < n; c++) A[r]![c] = A[r]![c]! - f * A[col]![c]!;
       b[r] -= f * b[col];
     }
   }
