@@ -13,8 +13,8 @@ export function CountUp({
   duration?: number;
   className?: string;
 }) {
-  const [display, setDisplay] = useState(0);
-  const from = useRef(0);
+  const [display, setDisplay] = useState(value);
+  const from = useRef(value);
 
   useEffect(() => {
     const start = performance.now();
