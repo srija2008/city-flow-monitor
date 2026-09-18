@@ -28,7 +28,16 @@ export function CountUp({
       else from.current = value;
     };
     frame = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(frame);
+    // Fallback: if animation frames are throttled, land on the real number anyway.
+    const settle = setTimeout(() => {
+      cancelAnimationFrame(frame);
+      from.current = value;
+      setDisplay(value);
+    }, duration + 120);
+    return () => {
+      cancelAnimationFrame(frame);
+      clearTimeout(settle);
+    };
   }, [value, duration]);
 
   return <span className={className}>{display.toLocaleString("en-IN")}</span>;
