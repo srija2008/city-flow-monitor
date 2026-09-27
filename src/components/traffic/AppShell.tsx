@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useTraffic } from "@/lib/traffic-store";
+import { Button } from "@/components/ui/button";
 
 const NAV = [
   { to: "/", label: "Dashboard", icon: LayoutGrid },
@@ -33,29 +34,28 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     <div className="flex min-h-screen bg-background">
       <aside
         className={cn(
-          "fixed inset-y-0 left-0 z-40 flex w-60 flex-col border-r border-border bg-sidebar transition-transform duration-300 lg:static lg:translate-x-0",
+          "fixed inset-y-0 left-0 z-40 flex w-64 flex-col border-r border-border bg-sidebar transition-transform duration-300 lg:static lg:translate-x-0",
           open ? "translate-x-0" : "-translate-x-full",
         )}
       >
-        <div className="flex items-start justify-between px-5 py-5">
+        <div className="flex items-start justify-between border-b border-border px-6 py-7">
           <div>
-            <div className="font-display text-xl leading-none font-bold tracking-wide">
-              SIGNAL
-              <br />
-              <span className="text-primary">BOARD</span>
+            <div className="font-display text-xl leading-tight font-bold">
+              SMART CITY<br />
+              <span className="text-primary">TRAFFIC SYSTEM</span>
             </div>
-            <div className="label-mono mt-1.5">Traffic Ops · v2.1</div>
+            <div className="label-mono mt-2">Traffic operations</div>
           </div>
-          <button
+          <Button variant="ghost" size="icon"
             onClick={() => setOpen(false)}
-            className="rounded-md p-1 text-muted-foreground hover:text-foreground lg:hidden"
+            className="text-muted-foreground lg:hidden"
             aria-label="Close navigation"
           >
             <X className="size-4" />
-          </button>
+          </Button>
         </div>
 
-        <nav className="flex flex-col gap-0.5 px-2">
+        <nav className="flex flex-col gap-1 px-3 py-6" aria-label="Main navigation">
           {NAV.map(({ to, label, icon: Icon }) => {
             const active = pathname === to;
             return (
@@ -64,10 +64,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 to={to}
                 onClick={() => setOpen(false)}
                 className={cn(
-                  "flex items-center gap-2.5 rounded-md px-3 py-2 text-sm transition-colors",
+                  "flex items-center gap-3 rounded-md border-l-2 px-3 py-2.5 text-sm transition-colors",
                   active
-                    ? "bg-primary/10 font-medium text-primary ring-1 ring-primary/25"
-                    : "text-muted-foreground hover:bg-secondary hover:text-foreground",
+                    ? "border-primary bg-primary/10 font-semibold text-primary"
+                    : "border-transparent text-muted-foreground hover:bg-secondary/50 hover:text-foreground",
                 )}
               >
                 <Icon className="size-4 shrink-0" />
@@ -77,7 +77,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           })}
         </nav>
 
-        <div className="mt-auto space-y-1 border-t border-border px-5 py-4 font-mono text-[10px] text-muted-foreground">
+         <div className="mt-auto space-y-2 border-t border-border px-6 py-5 font-mono text-[11px] text-muted-foreground">
           <div>SENSORS {sensors.length} · READINGS {readings.length.toLocaleString("en-IN")}</div>
           <div className="flex items-center gap-1.5">
             <span className={cn("size-1.5 rounded-full", busy ? "bg-caution pulse-dot" : "bg-go pulse-dot")} />
@@ -91,30 +91,27 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       ) : null}
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-20 flex h-14 items-center justify-between gap-3 border-b border-border bg-card/80 px-4 backdrop-blur-md sm:px-6">
+         <header className="sticky top-0 z-20 flex min-h-16 items-center justify-between gap-3 border-b border-border bg-background/90 px-4 backdrop-blur-md sm:px-8">
           <div className="flex min-w-0 items-center gap-3">
-            <button
+             <Button variant="ghost" size="icon"
               onClick={() => setOpen(true)}
-              className="rounded-md p-1.5 text-muted-foreground hover:text-foreground lg:hidden"
+              className="text-muted-foreground lg:hidden"
               aria-label="Open navigation"
             >
               <Menu className="size-5" />
-            </button>
-            <h1 className="font-display truncate text-base font-semibold tracking-wide sm:text-lg">
-              SMART CITY TRAFFIC MONITORING
+             </Button>
+             <h1 className="font-display truncate text-sm font-semibold sm:text-base">
+               SMART CITY TRAFFIC SENSOR SYSTEM
             </h1>
-            <span className="hidden font-mono text-[10px] text-muted-foreground lg:inline">
-              CITY GRID 04
-            </span>
           </div>
-          <div className="flex items-center gap-2 rounded-md bg-go/10 px-3 py-1.5 ring-1 ring-go/25">
+           <div className="flex shrink-0 items-center gap-2 rounded-md bg-go/10 px-3 py-1.5 ring-1 ring-go/25">
             <span className="pulse-dot size-2 shrink-0 rounded-full bg-go" />
-            <span className="font-mono text-[11px] font-medium text-go">SYSTEM ONLINE</span>
+             <span className="hidden font-mono text-[11px] font-medium text-go sm:inline">SYSTEM ONLINE</span>
           </div>
         </header>
 
-        <main className="board-grid min-w-0 flex-1 p-4 sm:p-6">
-          <div className="mx-auto max-w-[1440px]">{children}</div>
+         <main className="board-grid min-w-0 flex-1 p-4 sm:p-8">
+           <div className="mx-auto max-w-[1500px]">{children}</div>
         </main>
       </div>
     </div>
