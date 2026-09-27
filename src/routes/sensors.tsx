@@ -12,6 +12,7 @@ import {
   type SensorStatus,
 } from "@/lib/traffic-engine";
 import { Panel, StatCard, StatusPill, CongestionBadge } from "@/components/traffic/primitives";
+import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/sensors")({
   head: () => ({
@@ -23,6 +24,8 @@ export const Route = createFileRoute("/sensors")({
           "Add, edit, delete and monitor traffic sensors across city roads and junctions, and generate simulated readings.",
       },
       { property: "og:title", content: "Sensor Management" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       {
         property: "og:description",
         content: "Add, edit, delete and monitor city traffic sensors.",
@@ -91,22 +94,19 @@ function SensorsPage() {
 
   return (
     <div className="space-y-5">
-      <div className="rise flex flex-wrap items-end justify-between gap-3">
+      <div className="rise flex flex-wrap items-end justify-between gap-5 border-b border-border pb-6">
         <div>
-          <div className="label-mono">Sensor management</div>
-          <p className="mt-1 text-sm text-muted-foreground">
-            Every change here behaves like an INSERT / UPDATE / DELETE against the{" "}
-            <span className="font-mono text-xs">sensors</span> table.
-          </p>
+          <div className="label-mono text-primary">Operations / sensors</div>
+          <h2 className="mt-2 font-display text-2xl font-semibold sm:text-3xl">Sensor management</h2>
+          <p className="mt-2 text-sm text-muted-foreground">Monitor sensor health and maintain the city registry.</p>
         </div>
-        <button
+        <Button
           onClick={() => generateReadings()}
           disabled={busy}
-          className="inline-flex items-center gap-2 rounded-md bg-primary px-3.5 py-2 text-sm font-medium text-primary-foreground transition-transform hover:brightness-110 active:scale-[0.98] disabled:opacity-60"
         >
           {busy ? <Loader2 className="size-4 animate-spin" /> : <Zap className="size-4" />}
           {busy ? `Queue ${queueSize}` : "Generate readings"}
-        </button>
+        </Button>
       </div>
 
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
@@ -126,7 +126,7 @@ function SensorsPage() {
         <StatCard label="Readings stored" value={readings.length} delay={190} />
       </div>
 
-      <div className="grid gap-5 lg:grid-cols-[1fr_320px]">
+      <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_320px]">
         <Panel
           title="SENSOR REGISTRY"
           delay={240}
@@ -192,26 +192,26 @@ function SensorsPage() {
                       </td>
                       <td className="px-4 py-3">
                         <div className="flex justify-end gap-1.5">
-                          <button
+                          <Button variant="outline" size="icon"
                             onClick={() => {
                               setEditing(sensor.sensorId);
                               setForm(sensor);
                             }}
-                            className="rounded-md border border-border p-1.5 text-muted-foreground transition-colors hover:text-primary"
+                            className="size-8 text-muted-foreground hover:text-primary"
                             aria-label={`Edit ${sensor.sensorId}`}
                           >
                             <Pencil className="size-3.5" />
-                          </button>
-                          <button
+                          </Button>
+                          <Button variant="outline" size="icon"
                             onClick={() => {
                               deleteSensor(sensor.sensorId);
                               toast.success(`Sensor ${sensor.sensorId} deleted`);
                             }}
-                            className="rounded-md border border-border p-1.5 text-muted-foreground transition-colors hover:text-stop"
+                            className="size-8 text-muted-foreground hover:text-stop"
                             aria-label={`Delete ${sensor.sensorId}`}
                           >
                             <Trash2 className="size-3.5" />
-                          </button>
+                          </Button>
                         </div>
                       </td>
                     </tr>
@@ -293,24 +293,23 @@ function SensorsPage() {
               </select>
             </div>
             <div className="flex gap-2 pt-1">
-              <button
+              <Button
                 type="submit"
-                className="inline-flex flex-1 items-center justify-center gap-2 rounded-md bg-primary px-3 py-2 text-sm font-medium text-primary-foreground transition-transform hover:brightness-110 active:scale-[0.98]"
+                className="flex-1 gap-2"
               >
                 <Plus className="size-4" />
                 {editing ? "Save changes" : "Add sensor"}
-              </button>
+              </Button>
               {editing ? (
-                <button
+                <Button variant="outline"
                   type="button"
                   onClick={() => {
                     setEditing(null);
                     setForm(emptyForm);
                   }}
-                  className="rounded-md border border-border px-3 py-2 text-sm text-muted-foreground hover:bg-secondary"
                 >
                   Cancel
-                </button>
+                </Button>
               ) : null}
             </div>
           </form>

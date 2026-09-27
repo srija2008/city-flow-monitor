@@ -61,7 +61,7 @@ export function CongestionBadge({
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-sm px-2 py-0.5 font-mono text-[10px] font-medium tracking-[0.12em] ring-1",
+        "inline-flex items-center gap-1.5 rounded-sm px-2 py-0.5 font-mono text-[10px] font-medium ring-1",
         congestionClass[level],
         className,
       )}
@@ -84,7 +84,7 @@ export function StatusPill({ status }: { status: SensorStatus }) {
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-sm px-2 py-0.5 font-mono text-[10px] tracking-[0.12em] ring-1",
+        "inline-flex items-center gap-1.5 rounded-sm px-2 py-0.5 font-mono text-[10px] ring-1",
         statusClass[status],
       )}
     >
@@ -119,12 +119,12 @@ export function Panel({
       style={{ animationDelay: `${delay}ms` }}
     >
       {title ? (
-        <header className="flex flex-wrap items-center justify-between gap-3 border-b border-border px-4 py-3">
-          <h2 className="font-display text-base font-semibold tracking-wide">{title}</h2>
+          <header className="flex flex-wrap items-center justify-between gap-3 border-b border-border px-5 py-4">
+            <h2 className="font-display text-sm font-semibold text-foreground">{title}</h2>
           {right}
         </header>
       ) : null}
-      <div className={cn("p-4", bodyClassName)}>{children}</div>
+      <div className={cn("p-5", bodyClassName)}>{children}</div>
     </section>
   );
 }
@@ -156,9 +156,9 @@ export function StatCard({
             : "text-foreground";
 
   return (
-    <div className="panel rise p-4" style={{ animationDelay: `${delay}ms` }}>
+    <div className="panel rise flex min-h-32 flex-col justify-between border-t-2 border-t-primary/50 p-5" style={{ animationDelay: `${delay}ms` }}>
       <div className="label-mono">{label}</div>
-      <div className={cn("mt-1 font-display text-3xl leading-none font-semibold", toneClass)}>
+      <div className={cn("mt-3 font-display text-3xl leading-none font-semibold", toneClass)}>
         <CountUp value={value} />
       </div>
       {hint ? <div className="mt-1.5 font-mono text-[10px] text-muted-foreground">{hint}</div> : null}

@@ -10,6 +10,7 @@ import {
   type SortKey,
 } from "@/lib/traffic-engine";
 import { CongestionBadge, IntensityBar, Panel, StatCard } from "@/components/traffic/primitives";
+import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/live-traffic")({
   head: () => ({
@@ -21,6 +22,8 @@ export const Route = createFileRoute("/live-traffic")({
           "Current vehicle counts, average speeds and congestion status for every monitored road, with search, filters and sorting.",
       },
       { property: "og:title", content: "Live Traffic Board" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       {
         property: "og:description",
         content: "Current vehicle counts, speeds and congestion for every monitored road.",
@@ -55,21 +58,21 @@ function LiveTrafficPage() {
 
   return (
     <div className="space-y-5">
-      <div className="rise flex flex-wrap items-end justify-between gap-3">
+      <div className="rise flex flex-wrap items-end justify-between gap-5 border-b border-border pb-6">
         <div>
-          <div className="label-mono">Live traffic board</div>
-          <p className="mt-1 text-sm text-muted-foreground">
+          <div className="label-mono text-primary">Operations / live traffic</div>
+          <h2 className="mt-2 font-display text-2xl font-semibold sm:text-3xl">Live traffic</h2>
+          <p className="mt-2 text-sm text-muted-foreground">
             Latest reading per road · updated {formatDateTime(lastUpdated)}
           </p>
         </div>
-        <button
+        <Button
           onClick={() => generateReadings()}
           disabled={busy}
-          className="inline-flex items-center gap-2 rounded-md bg-primary px-3.5 py-2 text-sm font-medium text-primary-foreground transition-transform hover:brightness-110 active:scale-[0.98] disabled:opacity-60"
         >
           {busy ? <Loader2 className="size-4 animate-spin" /> : <RefreshCw className="size-4" />}
           {busy ? `Queue ${queueSize}` : "Refresh data"}
-        </button>
+        </Button>
       </div>
 
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
@@ -114,13 +117,14 @@ function LiveTrafficPage() {
               <option value="congestion">Sort: congestion</option>
               <option value="roadName">Sort: road name</option>
             </select>
-            <button
+            <Button variant="outline" size="sm"
               onClick={() => setDesc((d) => !d)}
-              className="inline-flex items-center gap-1 rounded-md border border-border bg-background px-2.5 py-2 font-mono text-[11px] hover:bg-secondary"
+              className="gap-1 font-mono text-[11px]"
+              aria-label="Reverse sort order"
             >
               <ArrowUpDown className="size-3" />
               {desc ? "DESC" : "ASC"}
-            </button>
+            </Button>
           </div>
         }
       >

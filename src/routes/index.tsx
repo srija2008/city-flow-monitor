@@ -16,6 +16,7 @@ import {
   StatCard,
 } from "@/components/traffic/primitives";
 import { RoadNetworkMap } from "@/components/traffic/RoadNetworkMap";
+import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -27,6 +28,8 @@ export const Route = createFileRoute("/")({
           "Live city traffic overview: sensor health, road-wise congestion, AI forecast and predicted hotspots in one control-room view.",
       },
       { property: "og:title", content: "Traffic Control Dashboard" },
+       { property: "og:type", content: "website" },
+       { name: "twitter:card", content: "summary_large_image" },
       {
         property: "og:description",
         content: "Sensor health, road-wise congestion, AI forecast and predicted hotspots.",
@@ -49,26 +52,24 @@ function DashboardPage() {
   const selected = stats.find((s) => s.roadName === selectedRoad);
 
   return (
-    <div className="space-y-5">
-      <div className="rise flex flex-wrap items-end justify-between gap-3">
+     <div className="space-y-6">
+       <div className="rise flex flex-wrap items-end justify-between gap-5 border-b border-border pb-6">
         <div>
-          <div className="label-mono">City overview</div>
-          <p className="mt-1 max-w-xl text-sm text-muted-foreground">
-            Sensors → Java processing → SQL storage → ML forecast. Everything on this board is computed
-            from the stored readings, not hardcoded.
-          </p>
+           <div className="label-mono text-primary">Operations / overview</div>
+           <h2 className="mt-2 font-display text-2xl font-semibold text-foreground sm:text-3xl">City traffic overview</h2>
+           <p className="mt-2 text-sm text-muted-foreground">Current sensor readings, road conditions, and upcoming congestion.</p>
         </div>
-        <button
+         <Button
           onClick={() => generateReadings()}
           disabled={busy}
-          className="inline-flex items-center gap-2 rounded-md bg-primary px-3.5 py-2 text-sm font-medium text-primary-foreground transition-transform hover:brightness-110 active:scale-[0.98] disabled:opacity-60"
+           className="min-w-44"
         >
           {busy ? <Loader2 className="size-4 animate-spin" /> : <RefreshCw className="size-4" />}
           {busy ? `Processing queue (${queueSize})` : "Collect new readings"}
-        </button>
+         </Button>
       </div>
 
-      <section className="grid grid-cols-2 gap-3 lg:grid-cols-5">
+       <section className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-5">
         <StatCard label="Total Sensors" value={sensors.length} delay={40} />
         <StatCard
           label="Active Sensors"
@@ -79,11 +80,11 @@ function DashboardPage() {
         />
         <StatCard label="Total Readings" value={readings.length} delay={140} />
         <StatCard label="High Congestion" value={highCongestion} tone="stop" delay={190} />
-        <StatCard label="Predicted Hotspots" value={hotspots.length} tone="caution" delay={240} />
+        <div className="col-span-2 md:col-span-1"><StatCard label="Predicted Hotspots" value={hotspots.length} tone="caution" delay={240} /></div>
       </section>
 
-      <div className="grid gap-5 lg:grid-cols-3">
-        <div className="space-y-5 lg:col-span-2">
+       <div className="grid gap-5 xl:grid-cols-5">
+         <div className="space-y-5 xl:col-span-3">
           <Panel
             title="LIVE TRAFFIC"
             delay={280}
@@ -100,10 +101,12 @@ function DashboardPage() {
             }
           >
             {topRoads.map((row) => (
-              <button
+               <Button variant="ghost"
                 key={row.roadName}
                 onClick={() => setSelectedRoad(row.roadName)}
-                className="flex w-full items-center gap-4 rounded-md px-3 py-2.5 text-left transition-colors hover:bg-secondary/60"
+                 aria-label={`Inspect ${row.roadName}`}
+                 aria-pressed={selectedRoad === row.roadName}
+                 className="flex h-auto min-h-14 w-full items-center justify-start gap-4 rounded-md px-3 py-3 text-left hover:bg-secondary/60 aria-pressed:bg-primary/10"
               >
                 <div className="w-36 shrink-0 sm:w-44">
                   <div className="truncate text-sm font-medium">{row.roadName}</div>
@@ -118,7 +121,7 @@ function DashboardPage() {
                   />
                 </div>
                 <CongestionBadge level={row.congestionLevel} className="ml-auto sm:ml-0" />
-              </button>
+               </Button>
             ))}
           </Panel>
 
@@ -185,7 +188,7 @@ function DashboardPage() {
           </Panel>
         </div>
 
-        <div className="space-y-5">
+         <div className="space-y-5 xl:col-span-2">
           <Panel
             title="ROAD NETWORK"
             delay={360}
@@ -197,7 +200,7 @@ function DashboardPage() {
               </span>
             }
           >
-            <div className="aspect-square w-full rounded-md bg-background/60 p-1">
+             <div className="aspect-[4/3] w-full rounded-md bg-background/60 p-1 sm:aspect-[16/10]">
               <RoadNetworkMap
                 roads={roads}
                 stats={stats}
@@ -216,8 +219,8 @@ function DashboardPage() {
                 </div>
               </div>
             ) : (
-              <p className="mt-3 font-mono text-[10px] text-muted-foreground">
-                Click a road or junction · edge labels are travel minutes
+               <p className="mt-3 font-mono text-[11px] text-muted-foreground">
+                 Select a road to inspect its current conditions · edge labels show travel minutes
               </p>
             )}
           </Panel>
