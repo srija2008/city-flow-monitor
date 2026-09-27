@@ -4,15 +4,15 @@
 
 /*
  * SMART CITY TRAFFIC SENSOR SYSTEM — design system
- * "Signal Board" control room: deep board darks, amber signal accent,
- * traffic-light semantics (go / caution / stop), condensed display type.
+ * Signal Board control room: deep navy, mint telemetry, and distinct
+ * traffic-light semantics (go / caution / stop).
  * All colors are oklch tokens. Never hardcode colors in components.
  */
 
 @theme inline {
-  --font-display: "Barlow Condensed", "Arial Narrow", sans-serif;
-  --font-sans: "IBM Plex Sans", system-ui, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --font-display: "JetBrains Mono", ui-monospace, monospace;
+  --font-sans: "Work Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
 
   --radius-sm: calc(var(--radius) - 3px);
   --radius-md: calc(var(--radius) - 1px);
@@ -65,31 +65,31 @@
 :root {
   --radius: 0.5rem;
 
-  --background: oklch(0.18 0.008 265);
-  --foreground: oklch(0.93 0.004 265);
-  --card: oklch(0.235 0.011 265);
-  --popover: oklch(0.235 0.011 265);
-  --secondary: oklch(0.27 0.012 265);
-  --muted: oklch(0.27 0.012 265);
-  --muted-foreground: oklch(0.66 0.018 260);
-  --border: oklch(0.31 0.012 265);
-  --input: oklch(0.31 0.012 265);
-  --ring: oklch(0.78 0.155 75);
+  --background: #0d1b2a;
+  --foreground: oklch(0.96 0.012 175);
+  --card: oklch(0.22 0.027 185);
+  --popover: oklch(0.22 0.027 185);
+  --secondary: #1b4332;
+  --muted: oklch(0.29 0.034 182);
+  --muted-foreground: oklch(0.75 0.022 178);
+  --border: oklch(0.38 0.047 177);
+  --input: oklch(0.38 0.047 177);
+  --ring: #2dd4a8;
 
-  --primary: oklch(0.78 0.155 75);
-  --primary-foreground: oklch(0.18 0.008 265);
-  --accent: oklch(0.81 0.1 205);
-  --accent-foreground: oklch(0.18 0.008 265);
+  --primary: #2dd4a8;
+  --primary-foreground: #0d1b2a;
+  --accent: #73ffb8;
+  --accent-foreground: #0d1b2a;
 
-  --go: oklch(0.77 0.17 150);
-  --caution: oklch(0.78 0.155 75);
-  --stop: oklch(0.63 0.2 27);
-  --cyan: oklch(0.81 0.1 205);
+  --go: #73ffb8;
+  --caution: oklch(0.82 0.15 83);
+  --stop: oklch(0.68 0.19 25);
+  --cyan: oklch(0.79 0.11 215);
 
-  --sidebar: oklch(0.205 0.01 265);
+  --sidebar: oklch(0.17 0.022 194);
 
-  --grid-line: color-mix(in oklab, var(--foreground) 5%, transparent);
-  --shadow-panel: 0 1px 0 color-mix(in oklab, var(--foreground) 6%, transparent);
+  --grid-line: color-mix(in oklab, var(--primary) 4%, transparent);
+  --shadow-panel: 0 12px 32px -24px color-mix(in oklab, var(--primary) 24%, transparent);
 }
 
 @layer base {
@@ -108,7 +108,7 @@
   h2,
   h3 {
     font-family: var(--font-display);
-    letter-spacing: 0.01em;
+    letter-spacing: 0;
   }
 }
 
@@ -123,17 +123,17 @@
 
 @utility label-mono {
   font-family: var(--font-mono);
-  font-size: 0.625rem;
-  line-height: 1rem;
+  font-size: 0.6875rem;
+  line-height: 1.125rem;
   text-transform: uppercase;
-  letter-spacing: 0.15em;
+  letter-spacing: 0;
   color: var(--color-muted-foreground);
 }
 
 @utility panel {
   background-color: var(--color-card);
   border-radius: var(--radius-md);
-  box-shadow: inset 0 0 0 1px var(--color-border);
+  box-shadow: inset 0 0 0 1px var(--color-border), var(--shadow-panel);
 }
 
 /* ---------- animations ---------- */
@@ -190,4 +190,8 @@
 @utility bar-fill {
   transform-origin: left;
   animation: bar-grow 1s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pulse-dot, .rise, .flow-line, .bar-fill { animation: none; }
 }
