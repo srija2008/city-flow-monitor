@@ -16,6 +16,8 @@ export const Route = createFileRoute("/road-network")({
           "City road network as a weighted graph: junctions as vertices, roads as edges, BFS route finding and live traffic intensity.",
       },
       { property: "og:title", content: "Road Network Graph" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       {
         property: "og:description",
         content: "Junctions as vertices, roads as weighted edges, BFS route finding.",
@@ -43,9 +45,10 @@ function RoadNetworkPage() {
 
   return (
     <div className="space-y-5">
-      <div className="rise">
-        <div className="label-mono">Road network · weighted graph</div>
-        <p className="mt-1 max-w-2xl text-sm text-muted-foreground">
+      <div className="rise border-b border-border pb-6">
+        <div className="label-mono text-primary">Operations / road network</div>
+        <h2 className="mt-2 font-display text-2xl font-semibold sm:text-3xl">Road network</h2>
+        <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
           8 junctions (vertices) connected by 10 roads (edges). Edge weight = travel minutes, edge colour
           = live congestion. Click any road or junction.
         </p>

@@ -31,6 +31,8 @@ export const Route = createFileRoute("/analytics")({
           "Charts for hourly traffic volume, road-wise traffic, average speed, congestion mix, daily totals and predicted vs actual traffic.",
       },
       { property: "og:title", content: "Traffic Analytics" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       {
         property: "og:description",
         content: "Hourly volume, road-wise traffic, speed trends and predicted vs actual charts.",
@@ -113,10 +115,11 @@ function AnalyticsPage() {
 
   return (
     <div className="space-y-5">
-      <div className="rise flex flex-wrap items-end justify-between gap-3">
+      <div className="rise flex flex-wrap items-end justify-between gap-5 border-b border-border pb-6">
         <div>
-          <div className="label-mono">Analytics</div>
-          <p className="mt-1 text-sm text-muted-foreground">
+          <div className="label-mono text-primary">Insights / analytics</div>
+          <h2 className="mt-2 font-display text-2xl font-semibold sm:text-3xl">Traffic analytics</h2>
+          <p className="mt-2 text-sm text-muted-foreground">
             Aggregated with GROUP BY-style logic over {filtered.length.toLocaleString("en-IN")} stored
             readings.
           </p>

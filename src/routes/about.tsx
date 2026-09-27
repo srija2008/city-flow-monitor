@@ -11,6 +11,8 @@ export const Route = createFileRoute("/about")({
           "Problem statement, objectives, architecture, database schema, DSA, Java and Python ML concepts used in the Smart City Traffic Sensor System.",
       },
       { property: "og:title", content: "About the Smart City Traffic Sensor System" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       {
         property: "og:description",
         content: "Problem statement, architecture, schema, DSA, Java and ML concepts explained simply.",
@@ -59,9 +61,9 @@ function Code({ children }: { children: React.ReactNode }) {
 function AboutPage() {
   return (
     <div className="space-y-5">
-      <div className="rise">
-        <div className="label-mono">About project</div>
-        <h2 className="mt-1 font-display text-2xl font-semibold tracking-wide">
+      <div className="rise border-b border-border pb-6">
+        <div className="label-mono text-primary">Project / documentation</div>
+        <h2 className="mt-2 font-display text-2xl font-semibold sm:text-3xl">
           SMART CITY TRAFFIC SENSOR SYSTEM
         </h2>
         <p className="mt-1 max-w-3xl text-sm text-muted-foreground">

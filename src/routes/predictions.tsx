@@ -4,6 +4,7 @@ import { Brain, Loader2 } from "lucide-react";
 import { useTraffic } from "@/lib/traffic-store";
 import { congestionPercent, formatDateTime } from "@/lib/traffic-engine";
 import { CongestionBadge, CountUp, Panel, StatCard } from "@/components/traffic/primitives";
+import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/predictions")({
   head: () => ({
@@ -15,6 +16,8 @@ export const Route = createFileRoute("/predictions")({
           "Machine-learning congestion forecast per road: predicted vehicle count, speed, congestion level, confidence and contributing factors.",
       },
       { property: "og:title", content: "AI Traffic Forecast" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       {
         property: "og:description",
         content: "Predicted vehicle count, congestion level and confidence per road.",
@@ -36,10 +39,11 @@ function PredictionsPage() {
 
   return (
     <div className="space-y-5">
-      <div className="rise flex flex-wrap items-end justify-between gap-3">
+      <div className="rise flex flex-wrap items-end justify-between gap-5 border-b border-border pb-6">
         <div>
-          <div className="label-mono">AI traffic forecast</div>
-          <p className="mt-1 max-w-2xl text-sm text-muted-foreground">
+          <div className="label-mono text-primary">Insights / predictions</div>
+          <h2 className="mt-2 font-display text-2xl font-semibold sm:text-3xl">Traffic forecasts</h2>
+          <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
             A ridge-regression model is trained per road on the stored readings. It predicts vehicle count
             and average speed; the congestion level is then derived from those two numbers using the same
             rule the Java processor uses — no invented results.
@@ -57,14 +61,13 @@ function PredictionsPage() {
             <option value={15}>next morning peak</option>
             <option value={24}>tomorrow, same hour</option>
           </select>
-          <button
+          <Button
             onClick={() => runPrediction(hours)}
             disabled={busy}
-            className="inline-flex items-center gap-2 rounded-md bg-primary px-3.5 py-2 text-sm font-medium text-primary-foreground transition-transform hover:brightness-110 active:scale-[0.98] disabled:opacity-60"
           >
             {busy ? <Loader2 className="size-4 animate-spin" /> : <Brain className="size-4" />}
             {busy ? "Training model…" : "Run prediction"}
-          </button>
+          </Button>
         </div>
       </div>
 
@@ -92,9 +95,10 @@ function PredictionsPage() {
               bodyClassName="p-4"
               className="cursor-pointer"
             >
-              <button
+              <Button variant="ghost"
                 onClick={() => setOpenId(open ? null : p.predictionId)}
-                className="w-full text-left"
+                aria-expanded={open}
+                className="h-auto w-full flex-col items-stretch p-0 text-left hover:bg-transparent"
               >
                 <div className="flex items-start justify-between gap-3">
                   <div>
@@ -158,7 +162,7 @@ function PredictionsPage() {
                     tap for factors & comparison
                   </div>
                 )}
-              </button>
+              </Button>
             </Panel>
           );
         })}
