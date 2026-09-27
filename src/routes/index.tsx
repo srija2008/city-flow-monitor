@@ -80,7 +80,7 @@ function DashboardPage() {
         />
         <StatCard label="Total Readings" value={readings.length} delay={140} />
         <StatCard label="High Congestion" value={highCongestion} tone="stop" delay={190} />
-        <StatCard label="Predicted Hotspots" value={hotspots.length} tone="caution" delay={240} />
+        <div className="col-span-2 md:col-span-1"><StatCard label="Predicted Hotspots" value={hotspots.length} tone="caution" delay={240} /></div>
       </section>
 
        <div className="grid gap-5 xl:grid-cols-5">

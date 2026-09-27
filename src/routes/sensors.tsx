@@ -126,7 +126,7 @@ function SensorsPage() {
         <StatCard label="Readings stored" value={readings.length} delay={190} />
       </div>
 
-      <div className="grid gap-5 lg:grid-cols-[1fr_320px]">
+      <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_320px]">
         <Panel
           title="SENSOR REGISTRY"
           delay={240}

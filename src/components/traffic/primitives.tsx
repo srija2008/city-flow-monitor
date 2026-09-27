@@ -115,16 +115,16 @@ export function Panel({
 }) {
   return (
     <section
-       className={cn("panel rise overflow-hidden", className)}
+      className={cn("panel rise overflow-hidden", className)}
       style={{ animationDelay: `${delay}ms` }}
     >
       {title ? (
-         <header className="flex flex-wrap items-center justify-between gap-3 border-b border-border px-5 py-4">
-           <h2 className="font-display text-sm font-semibold text-foreground">{title}</h2>
+          <header className="flex flex-wrap items-center justify-between gap-3 border-b border-border px-5 py-4">
+            <h2 className="font-display text-sm font-semibold text-foreground">{title}</h2>
           {right}
         </header>
       ) : null}
-       <div className={cn("p-5", bodyClassName)}>{children}</div>
+      <div className={cn("p-5", bodyClassName)}>{children}</div>
     </section>
   );
 }
@@ -156,9 +156,9 @@ export function StatCard({
             : "text-foreground";
 
   return (
-     <div className="panel rise flex min-h-32 flex-col justify-between border-t-2 border-t-primary/50 p-5" style={{ animationDelay: `${delay}ms` }}>
+    <div className="panel rise flex min-h-32 flex-col justify-between border-t-2 border-t-primary/50 p-5" style={{ animationDelay: `${delay}ms` }}>
       <div className="label-mono">{label}</div>
-       <div className={cn("mt-3 font-display text-3xl leading-none font-semibold", toneClass)}>
+      <div className={cn("mt-3 font-display text-3xl leading-none font-semibold", toneClass)}>
         <CountUp value={value} />
       </div>
       {hint ? <div className="mt-1.5 font-mono text-[10px] text-muted-foreground">{hint}</div> : null}

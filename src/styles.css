@@ -6,7 +6,7 @@
  * SMART CITY TRAFFIC SENSOR SYSTEM — design system
  * Signal Board control room: deep navy, mint telemetry, and distinct
  * traffic-light semantics (go / caution / stop).
- * All colors are oklch tokens. Never hardcode colors in components.
+  * All interface colors are semantic tokens. Never hardcode colors in components.
  */
 
 @theme inline {
